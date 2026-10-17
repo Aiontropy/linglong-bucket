@@ -1,0 +1,19 @@
+
+{
+    "version": "1.2.2",
+    "description": "一个免安装工具，用来降低 ACE 对电脑性能的影响",
+    "homepage": "https://github.com/shshouse/FuckACE",
+    "license": "GPL-3.0-only",
+    "url": "https://github.com/shshouse/FuckACE/releases/download/v1.2.2/FuckACE.v1.2.2.zip",
+    "hash": "1ca17248e6c98691ca04bc90d5e56370776f619b912da9b0da48544dd2490d7b",
+    "pre_install": [
+        "Get-ChildItem \"$dir\" -Filter '*.exe' -File | Where-Object { $_.Name -ne 'FuckACE.exe' } | ForEach-Object { Rename-Item -LiteralPath $_.FullName -NewName 'FuckACE.exe' }"
+    ],
+    "bin": "FuckACE.exe",
+    "checkver": {
+        "github": "https://github.com/shshouse/FuckACE"
+    },
+    "autoupdate": {
+        "url": "https://github.com/shshouse/FuckACE/releases/download/v$version/FuckACE.v$version.zip"
+    }
+}
